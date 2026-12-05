@@ -57,6 +57,13 @@
             bindings = <&kp LG(SPACE) &kp LG(NUMBER_4)>;
             label = "MACRO_MAC_CLIPBORD";
         };
+
+        macro_excel_UNICODE: excel_UNICODE {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&mkp MB2 &kp S &kp DOWN_ARROW &kp ENTER>;
+            label = "EXCEL_UNICODE";
+        };
     };
 
     keymap {
@@ -113,10 +120,10 @@
 
         SHORTCUT {
             bindings = <
-&trans  &trans             &kp LA(DOWN_ARROW)  &kp LC(LS(L))        &trans                      &trans  &trans  &trans              &trans            &trans
-&trans  &kp LC(SEMICOLON)  &kp LC(LEFT_ARROW)  &kp LC(RIGHT_ARROW)  &trans  &trans      &trans  &trans  &trans  &kp LC(DOWN_ARROW)  &kp LC(UP_ARROW)  &trans
-&trans  &trans             &trans              &trans               &trans  &trans      &trans  &trans  &trans  &trans              &trans            &trans
-&trans  &trans             &trans              &trans               &trans  &trans      &trans  &trans                                                &trans
+&trans  &trans             &kp LA(DOWN_ARROW)      &kp LC(LS(L))            &kp LC(LA(V))                             &trans  &trans  &trans              &trans            &trans
+&trans  &kp LC(SEMICOLON)  &kp LC(LG(LEFT_ARROW))  &kp LC(LG(RIGHT_ARROW))  &macro_excel_UNICODE  &trans      &trans  &trans  &trans  &kp LC(DOWN_ARROW)  &kp LC(UP_ARROW)  &trans
+&trans  &trans             &trans                  &trans                   &trans                &trans      &trans  &trans  &trans  &trans              &trans            &kp DELETE
+&trans  &trans             &trans                  &trans                   &trans                &trans      &trans  &trans                                                &trans
             >;
         };
 
